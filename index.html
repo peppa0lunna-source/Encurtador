@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encurtador de Links</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #334155;
+            --shopee: #ee4d2d;
+            --shopee-light: #ff7337;
+            --shopee-hover: #d73211;
+            --gold: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-muted);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        .custom-prefix {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .custom-prefix:focus-within {
+            border-color: var(--primary);
+        }
+
+        .custom-prefix span {
+            padding: 0.75rem 0.8rem;
+            background-color: #0b1120;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-right: 1px solid var(--border);
+            user-select: none;
+        }
+
+        .custom-prefix input {
+            border: none;
+            border-radius: 0;
+        }
+
+        button.btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+        }
+
+        button.btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        button.btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .result-box.active {
+            display: flex;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .short-url {
+            color: var(--success);
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-all;
+            font-size: 1.05rem;
+        }
+
+        .short-url:hover {
+            text-decoration: underline;
+        }
+
+        .btn-copy {
+            padding: 0.5rem 0.9rem;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--border);
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            text-align: center;
+            display: none;
+            line-height: 1.4;
+        }
+
+        .error-msg.active {
+            display: block;
+        }
+
+        /* =========================================================
+           ESTILOS DO POP-UP DE ALTA CONVERSÃO (VITRINE SHOPEE)
+           ========================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 9999;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, #1e293b 0%, #131c2e 100%);
+            border: 1px solid rgba(238, 77, 45, 0.45);
+            border-radius: 20px;
+            max-width: 420px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(238, 77, 45, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            animation: popScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Barra de progresso no topo do modal */
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--shopee), var(--gold));
+            transition: width 1s linear;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--shopee);
+        }
+
+        /* Área da Imagem do Produto */
+        .product-showcase {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            background: radial-gradient(circle at center, #2d1b18 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .product-showcase img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .modal-card:hover .product-showcase img {
+            transform: scale(1.04);
+        }
+
+        /* Fallback visual caso a imagem não seja carregada */
+        .product-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .shopee-bag-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--shopee), var(--shopee-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(238, 77, 45, 0.4);
+        }
+
+        .flash-ribbon {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: linear-gradient(90deg, #ee4d2d, #ff6533);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(238, 77, 45, 0.45);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .discount-tag {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background-color: var(--gold);
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-body {
+            padding: 1.35rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+        }
+
+        .rating-row span {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .modal-body h2 {
+            font-size: 1.18rem;
+            line-height: 1.35;
+            margin-bottom: 0.4rem;
+            color: #ffffff;
+        }
+
+        .modal-body p.desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin-bottom: 0.95rem;
+        }
+
+        /* Caixa do link encurtado dentro do modal */
+        .modal-link-box {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 10px;
+            padding: 0.65rem 0.85rem;
+            margin-bottom: 0.95rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-link-box.active {
+            display: flex;
+        }
+
+        .modal-link-label {
+            font-size: 0.72rem;
+            color: var(--success);
+            display: block;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        /* Botão Principal Chamativo com Brilho */
+        .btn-promo {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 0.95rem 1rem;
+            background: linear-gradient(90deg, var(--shopee) 0%, var(--shopee-light) 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 10px 22px -5px rgba(238, 77, 45, 0.55);
+            transition: transform 0.15s, box-shadow 0.15s;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn-promo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px -5px rgba(238, 77, 45, 0.7);
+        }
+
+        .btn-promo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shine 2.4s infinite;
+        }
+
+        .redirect-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding-top: 0.3rem;
+        }
+
+        .countdown-pill {
+            background-color: rgba(238, 77, 45, 0.15);
+            color: var(--shopee-light);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .btn-skip {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .btn-skip:hover {
+            color: #ffffff;
+        }
+
+        @keyframes shine {
+            100% { left: 160%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popScale {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Encurtador de Links</h1>
+    <p class="subtitle">Crie links curtos e personalizados instantaneamente</p>
+
+    <form id="shortenForm">
+        <div class="form-group">
+            <label for="longUrl">URL Original *</label>
+            <input type="url" id="longUrl" placeholder="https://exemplo.com/pagina-muito-longa" required>
+        </div>
+
+        <div class="form-group">
+            <label for="customAlias">Personalizar Link (Opcional - mín. 5 caracteres)</label>
+            <div class="custom-prefix">
+                <span>is.gd/</span>
+                <input type="text" id="customAlias" placeholder="meu-link" pattern="[a-zA-Z0-9_\-]+" title="Use apenas letras, números, hífens ou underlines">
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Encurtar Link</button>
+    </form>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="result-box" id="resultBox">
+        <span style="font-size: 0.8rem; color: var(--text-muted);">Seu link encurtado está pronto:</span>
+        <div class="result-row">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="short-url" id="shortUrlOutput"></a>
+            <button type="button" class="btn-copy" id="copyBtn">Copiar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Pop-up Vitrine do Produto Shopee -->
+<div class="modal-overlay" id="promoModal">
+    <div class="modal-card">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <button type="button" class="modal-close" id="closeModalBtn" title="Fechar">&times;</button>
+
+        <!-- Vitrine Visual com Imagem do Produto -->
+        <div class="product-showcase" id="productShowcase">
+            <span class="flash-ribbon">⚡ Oferta Exclusiva Shopee</span>
+            <img id="productImage" src="" alt="Produto em Oferta" style="display: none;">
+            
+            <div class="product-fallback" id="productFallback">
+                <div class="shopee-bag-icon">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </div>
+                <strong style="color: #fff; font-size: 1rem;">Oferta Imperdível Liberada!</strong>
+                <span style="color: #cbd5e1; font-size: 0.8rem;">Desconto especial por tempo limitado</span>
+            </div>
+
+            <span class="discount-tag">FRETE GRÁTIS / PROMO</span>
+        </div>
+
+        <div class="modal-body">
+            <div class="rating-row">
+                ★★★★★ <span>4.9 (Produto em Destaque)</span>
+            </div>
+
+            <h2 id="productTitle">Aproveite esta Oferta Exclusiva na Shopee!</h2>
+            <p class="desc" id="modalSubtitle">Seu link curto está pronto abaixo. Aproveite o desconto antes que acabe!</p>
+
+            <!-- Link encurtado pronto para cópia imediata -->
+            <div class="modal-link-box" id="modalLinkBox">
+                <div style="overflow: hidden;">
+                    <span class="modal-link-label">✓ Seu link encurtado:</span>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="short-url" id="modalShortUrl"></a>
+                </div>
+                <button type="button" class="btn-copy" id="modalCopyBtn">Copiar</button>
+            </div>
+
+            <a href="https://s.shopee.com.br/4LLIqIeCEU" target="_blank" rel="noopener noreferrer" class="btn-promo" id="promoActionBtn">
+                🛒 VER OFERTA NA SHOPEE AGORA
+            </a>
+
+            <div class="redirect-footer">
+                <span>Abrindo oferta em <span class="countdown-pill"><span id="countdownTimer">10</span>s</span></span>
+                <button type="button" class="btn-skip" id="skipPromoBtn">Pular e ficar aqui</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // =========================================================================
+    // CONFIGURAÇÃO DO SEU PRODUTO (PERSONALIZE AQUI SE DESEJAR)
+    // =========================================================================
+    const SALES_PAGE_URL = 'https://s.shopee.com.br/4LLIqIeCEU';
+    
+    // DICA: Para garantir 100% que a foto exata do seu anúncio apareça sem depender
+    // de bloqueios da Shopee, abra seu anúncio, clique com o botão direito na foto
+    // -> "Copiar endereço da imagem" e cole entre as aspas abaixo:
+    const PRODUCT_IMAGE_URL = 'https://down-br.img.susercontent.com/file/sg-11134201-8257s-mstnaky12mmd3d.webp'; 
+    const PRODUCT_CUSTOM_TITLE = 'Projetor LED Natalino 16 Desenhos de Natal Luzes Decoração Natalinos Projeção 3D Casa Jardim Festas Parede'; // Opcional: coloque o nome do produto aqui
+    // =========================================================================
+
+    const form = document.getElementById('shortenForm');
+    const longUrlInput = document.getElementById('longUrl');
+    const customAliasInput = document.getElementById('customAlias');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultBox = document.getElementById('resultBox');
+    const shortUrlOutput = document.getElementById('shortUrlOutput');
+    const copyBtn = document.getElementById('copyBtn');
+    const errorMsg = document.getElementById('errorMsg');
+
+    // Elementos do Pop-up
+    const promoModal = document.getElementById('promoModal');
+    const productImage = document.getElementById('productImage');
+    const productFallback = document.getElementById('productFallback');
+    const productTitle = document.getElementById('productTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalLinkBox = document.getElementById('modalLinkBox');
+    const modalShortUrl = document.getElementById('modalShortUrl');
+    const modalCopyBtn = document.getElementById('modalCopyBtn');
+    const countdownTimer = document.getElementById('countdownTimer');
+    const progressFill = document.getElementById('progressFill');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const skipPromoBtn = document.getElementById('skipPromoBtn');
+    const promoActionBtn = document.getElementById('promoActionBtn');
+    let countdownInterval = null;
+
+    function setProductImage(imgUrl) {
+        if (!imgUrl) return;
+        productImage.src = imgUrl;
+        productImage.onload = () => {
+            productImage.style.display = 'block';
+            productFallback.style.display = 'none';
+        };
+        productImage.onerror = () => {
+            productImage.style.display = 'none';
+            productFallback.style.display = 'flex';
+        };
+    }
+
+    // Tenta buscar automaticamente a imagem e o título do link da Shopee via metadados
+    async function loadProductPreview() {
+        if (PRODUCT_CUSTOM_TITLE) {
+            productTitle.textContent = PRODUCT_CUSTOM_TITLE;
+        }
+        if (PRODUCT_IMAGE_URL) {
+            setProductImage(PRODUCT_IMAGE_URL);
+            return;
+        }
+
+        try {
+            const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(SALES_PAGE_URL)}`);
+            if (!res.ok) return;
+            const json = await res.json();
+            if (json.status === 'success' && json.data) {
+                if (json.data.image && json.data.image.url) {
+                    setProductImage(json.data.image.url);
+                }
+                if (!PRODUCT_CUSTOM_TITLE && json.data.title && !json.data.title.toLowerCase().includes('shopee')) {
+                    productTitle.textContent = json.data.title;
+                }
+            }
+        } catch (err) {
+            // Mantém o card visual padrão caso a Shopee bloqueie a prévia automática
+        }
+    }
+
+    // Carrega a prévia do produto assim que a página abre
+    loadProductPreview();
+
+    function openPromoPopup() {
+        clearInterval(countdownInterval);
+        modalSubtitle.textContent = 'Gerando seu link curto...';
+        modalLinkBox.classList.remove('active');
+        
+        let secondsLeft = 10;
+        countdownTimer.textContent = secondsLeft;
+        progressFill.style.transition = 'none';
+        progressFill.style.width = '100%';
+        
+        promoModal.classList.add('active');
+
+        // Inicia animação suave da barra de progresso
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progressFill.style.transition = 'width 10s linear';
+                progressFill.style.width = '0%';
+            });
+        });
+
+        countdownInterval = setInterval(() => {
+            secondsLeft -= 1;
+            countdownTimer.textContent = secondsLeft;
+
+            if (secondsLeft <= 0) {
+                clearInterval(countdownInterval);
+                window.location.assign(SALES_PAGE_URL);
+            }
+        }, 1000);
+    }
+
+    function closePromoPopup() {
+        clearInterval(countdownInterval);
+        promoModal.classList.remove('active');
+    }
+
+    closeModalBtn.addEventListener('click', closePromoPopup);
+    skipPromoBtn.addEventListener('click', closePromoPopup);
+    promoActionBtn.addEventListener('click', () => {
+        clearInterval(countdownInterval);
+        promoModal.classList.remove('active');
+    });
+
+    function copyTextToClipboard(text, buttonEl) {
+        if (!text) return;
+        const onSuccess = () => {
+            buttonEl.textContent = 'Copiado!';
+            setTimeout(() => {
+                buttonEl.textContent = 'Copiar';
+            }, 2000);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(onSuccess);
+        } else {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            onSuccess();
+        }
+    }
+
+    function shortenWithJsonp(longUrl, customAlias) {
+        return new Promise((resolve, reject) => {
+            const callbackName = 'isgd_cb_' + Math.round(100000 * Math.random());
+            const script = document.createElement('script');
+
+            const timeout = setTimeout(() => {
+                cleanup();
+                reject(new Error('Tempo esgotado ao conectar com o servidor.'));
+            }, 10000);
+
+            function cleanup() {
+                clearTimeout(timeout);
+                delete window[callbackName];
+                if (script.parentNode) {
+                    script.parentNode.removeChild(script);
+                }
+            }
+
+            window[callbackName] = function(data) {
+                cleanup();
+                if (data.shorturl) {
+                    resolve(data.shorturl);
+                } else if (data.errormessage) {
+                    reject(new Error(data.errormessage));
+                } else {
+                    reject(new Error('Resposta inesperada do servidor.'));
+                }
+            };
+
+            const params = new URLSearchParams({
+                format: 'json',
+                callback: callbackName,
+                url: longUrl
+            });
+
+            if (customAlias) {
+                params.append('shorturl', customAlias);
+            }
+
+            script.src = `https://is.gd/create.php?${params.toString()}`;
+            script.onerror = () => {
+                cleanup();
+                reject(new Error('Falha de rede ao acessar o encurtador.'));
+            };
+
+            document.body.appendChild(script);
+        });
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        openPromoPopup();
+
+        errorMsg.classList.remove('active');
+        resultBox.classList.remove('active');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Encurtando...';
+
+        let longUrl = longUrlInput.value.trim();
+        const customAlias = customAliasInput.value.trim();
+
+        if (!/^https?:\/\//i.test(longUrl)) {
+            longUrl = 'https://' + longUrl;
+        }
+
+        try {
+            const shortUrl = await shortenWithJsonp(longUrl, customAlias);
+
+            shortUrlOutput.href = shortUrl;
+            shortUrlOutput.textContent = shortUrl;
+            resultBox.classList.add('active');
+            copyBtn.textContent = 'Copiar';
+
+            modalSubtitle.textContent = 'Copie seu link abaixo ou clique no botão laranja para ver a oferta:';
+            modalShortUrl.href = shortUrl;
+            modalShortUrl.textContent = shortUrl;
+            modalLinkBox.classList.add('active');
+            modalCopyBtn.textContent = 'Copiar';
+        } catch (error) {
+            closePromoPopup();
+
+            let msg = error.message;
+            if (msg.toLowerCase().includes('already exists')) {
+                msg = 'Esse nome personalizado já está em uso. Escolha outro.';
+            } else if (msg.toLowerCase().includes('at least 5 characters')) {
+                msg = 'O nome personalizado deve ter pelo menos 5 caracteres.';
+            } else if (msg.toLowerCase().includes('valid url')) {
+                msg = 'A URL inserida não é válida.';
+            }
+
+            errorMsg.textContent = msg;
+            errorMsg.classList.add('active');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Encurtar Link';
+        }
+    });
+
+    copyBtn.addEventListener('click', () => {
+        copyTextToClipboard(shortUrlOutput.textContent, copyBtn);
+    });
+
+    modalCopyBtn.addEventListener('click', () => {
+        copyTextToClipboard(modalShortUrl.textContent, modalCopyBtn);
+    });
+</script>
+
+</body>
+</html>
