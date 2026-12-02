@@ -15,9 +15,9 @@
             --success: #10b981;
             --error: #ef4444;
             --border: #334155;
-            --shopee: #ee4d2d;
-            --shopee-light: #ff7337;
-            --shopee-hover: #d73211;
+            --shopee: #3483fa;
+            --shopee-light: #5b9bff;
+            --shopee-hover: #2968c8;
             --gold: #fbbf24;
         }
 
@@ -207,7 +207,7 @@
         }
 
         /* =========================================================
-           ESTILOS DO POP-UP DE ALTA CONVERSÃO (VITRINE SHOPEE)
+           ESTILOS DO POP-UP DE DIVULGAÇÃO
            ========================================================= */
         .modal-overlay {
             position: fixed;
@@ -228,13 +228,13 @@
 
         .modal-card {
             background: linear-gradient(180deg, #1e293b 0%, #131c2e 100%);
-            border: 1px solid rgba(238, 77, 45, 0.45);
+            border: 1px solid rgba(52, 131, 250, 0.45);
             border-radius: 20px;
             max-width: 420px;
             width: 100%;
             overflow: hidden;
             position: relative;
-            box-shadow: 0 25px 50px -12px rgba(238, 77, 45, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(52, 131, 250, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
             animation: popScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -280,7 +280,7 @@
             position: relative;
             width: 100%;
             height: 215px;
-            background: radial-gradient(circle at center, #2d1b18 0%, #0f172a 100%);
+            background: radial-gradient(circle at center, #172b49 0%, #0f172a 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -318,14 +318,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 20px rgba(238, 77, 45, 0.4);
+            box-shadow: 0 10px 20px rgba(52, 131, 250, 0.4);
         }
 
         .flash-ribbon {
             position: absolute;
             top: 14px;
             left: 14px;
-            background: linear-gradient(90deg, #ee4d2d, #ff6533);
+            background: linear-gradient(90deg, #3483fa, #5b9bff);
             color: #fff;
             font-size: 0.72rem;
             font-weight: 800;
@@ -333,7 +333,7 @@
             text-transform: uppercase;
             padding: 5px 11px;
             border-radius: 999px;
-            box-shadow: 0 4px 12px rgba(238, 77, 45, 0.45);
+            box-shadow: 0 4px 12px rgba(52, 131, 250, 0.45);
             display: flex;
             align-items: center;
             gap: 5px;
@@ -429,14 +429,14 @@
             border-radius: 12px;
             font-size: 1.02rem;
             letter-spacing: 0.3px;
-            box-shadow: 0 10px 22px -5px rgba(238, 77, 45, 0.55);
+            box-shadow: 0 10px 22px -5px rgba(52, 131, 250, 0.55);
             transition: transform 0.15s, box-shadow 0.15s;
             margin-bottom: 0.8rem;
         }
 
         .btn-promo:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 26px -5px rgba(238, 77, 45, 0.7);
+            box-shadow: 0 14px 26px -5px rgba(52, 131, 250, 0.7);
         }
 
         .btn-promo::after {
@@ -460,7 +460,7 @@
         }
 
         .countdown-pill {
-            background-color: rgba(238, 77, 45, 0.15);
+            background-color: rgba(52, 131, 250, 0.15);
             color: var(--shopee-light);
             padding: 3px 9px;
             border-radius: 6px;
@@ -493,6 +493,114 @@
             from { opacity: 0; transform: scale(0.92) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
+
+
+        /* Banner fixo de divulgação do Mercado Livre */
+        body {
+            padding-bottom: 112px;
+        }
+
+        .sales-banner {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            background: linear-gradient(110deg, #ffe600 0%, #ffed4a 58%, #fff4a8 100%);
+            border-top: 1px solid rgba(15, 23, 42, 0.12);
+            box-shadow: 0 -8px 28px rgba(2, 6, 23, 0.28);
+        }
+
+        .sales-banner-inner {
+            width: min(100%, 980px);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .sales-banner-copy {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            color: #172554;
+        }
+
+        .sales-banner-mark {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff;
+            color: #3483fa;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+        }
+
+        .sales-banner-mark svg { width: 28px; height: 28px; }
+
+        .sales-banner-text strong {
+            display: block;
+            font-size: 0.98rem;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        .sales-banner-text span {
+            display: block;
+            margin-top: 3px;
+            color: #334155;
+            font-size: 0.82rem;
+            line-height: 1.35;
+        }
+
+        .sales-banner-cta {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 0.75rem 1.25rem;
+            border: 2px solid #1d4ed8;
+            border-radius: 12px;
+            background: #3483fa;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            box-shadow: 0 5px 14px rgba(29, 78, 216, 0.25);
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .sales-banner-cta:hover {
+            transform: translateY(-2px);
+            background: #2968c8;
+            box-shadow: 0 8px 18px rgba(29, 78, 216, 0.32);
+        }
+
+        .sales-banner-cta:focus-visible {
+            outline: 3px solid #172554;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 560px) {
+            body { padding: 16px 16px 116px; }
+            .sales-banner { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+            .sales-banner-inner { gap: 10px; }
+            .sales-banner-copy { gap: 9px; }
+            .sales-banner-mark { width: 38px; height: 38px; flex-basis: 38px; }
+            .sales-banner-mark svg { width: 23px; height: 23px; }
+            .sales-banner-text strong { font-size: 0.83rem; }
+            .sales-banner-text span { font-size: 0.7rem; }
+            .sales-banner-cta { min-height: 42px; padding: 0.65rem 0.8rem; font-size: 0.78rem; gap: 5px; }
+        }
+
     </style>
 </head>
 <body>
@@ -529,7 +637,34 @@
     </div>
 </div>
 
-<!-- Pop-up Vitrine do Produto Shopee -->
+
+
+<!-- Banner fixo de vendas: Mercado Livre -->
+<aside class="sales-banner" aria-label="Acesse minha página de vendas no Mercado Livre">
+    <div class="sales-banner-inner">
+        <div class="sales-banner-copy">
+            <div class="sales-banner-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 19.5C10.8 14.8 16 11.5 24 11.5s13.2 3.3 15 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M9 28.5C10.8 33.2 16 36.5 24 36.5s13.2-3.3 15-8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M7 24h34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="7" cy="24" r="3" fill="#FFE600" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="41" cy="24" r="3" fill="#FFE600" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="sales-banner-text">
+                <strong>Conheça minha página de vendas</strong>
+                <span>Encontre meus produtos no Mercado Livre</span>
+            </div>
+        </div>
+        <a class="sales-banner-cta" href="https://meli.la/1afpKG5" target="_blank" rel="noopener noreferrer">
+            VER MINHA PÁGINA <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</aside>
+
+
+<!-- Pop-up Vitrine do Produto -->
 <div class="modal-overlay" id="promoModal">
     <div class="modal-card">
         <div class="progress-track">
@@ -538,9 +673,9 @@
 
         <button type="button" class="modal-close" id="closeModalBtn" title="Fechar">&times;</button>
 
-        <!-- Vitrine Visual com Imagem do Produto -->
+        <!-- Apresentação da página de vendas -->
         <div class="product-showcase" id="productShowcase">
-            <span class="flash-ribbon">⚡ Oferta Exclusiva Shopee</span>
+            <span class="flash-ribbon">⚡ Confira no Mercado Livre</span>
             <img id="productImage" src="" alt="Produto em Oferta" style="display: none;">
             
             <div class="product-fallback" id="productFallback">
@@ -551,20 +686,20 @@
                         <path d="M16 10a4 4 0 0 1-8 0"></path>
                     </svg>
                 </div>
-                <strong style="color: #fff; font-size: 1rem;">Oferta Imperdível Liberada!</strong>
-                <span style="color: #cbd5e1; font-size: 0.8rem;">Desconto especial por tempo limitado</span>
+                <strong style="color: #fff; font-size: 1rem;">Confira minha página de vendas!</strong>
+                <span style="color: #cbd5e1; font-size: 0.8rem;">Veja os produtos disponíveis no Mercado Livre</span>
             </div>
 
-            <span class="discount-tag">FRETE GRÁTIS / PROMO</span>
+            <span class="discount-tag">MERCADO LIVRE</span>
         </div>
 
         <div class="modal-body">
             <div class="rating-row">
-                ★★★★★ <span>4.9 (Produto em Destaque)</span>
+                Mercado Livre <span>Minha página de vendas</span>
             </div>
 
-            <h2 id="productTitle">Aproveite esta Oferta Exclusiva na Shopee!</h2>
-            <p class="desc" id="modalSubtitle">Seu link curto está pronto abaixo. Aproveite o desconto antes que acabe!</p>
+            <h2 id="productTitle">Confira minha página de vendas no Mercado Livre!</h2>
+            <p class="desc" id="modalSubtitle">Acesse minha página e confira os produtos disponíveis.</p>
 
             <!-- Link encurtado pronto para cópia imediata -->
             <div class="modal-link-box" id="modalLinkBox">
@@ -575,8 +710,8 @@
                 <button type="button" class="btn-copy" id="modalCopyBtn">Copiar</button>
             </div>
 
-            <a href="https://s.shopee.com.br/4LLIqIeCEU" target="_blank" rel="noopener noreferrer" class="btn-promo" id="promoActionBtn">
-                🛒 VER OFERTA NA SHOPEE AGORA
+            <a href="https://meli.la/1afpKG5" target="_blank" rel="noopener noreferrer" class="btn-promo" id="promoActionBtn">
+                🛒 VER NO MERCADO LIVRE
             </a>
 
             <div class="redirect-footer">
@@ -591,13 +726,12 @@
     // =========================================================================
     // CONFIGURAÇÃO DO SEU PRODUTO (PERSONALIZE AQUI SE DESEJAR)
     // =========================================================================
-    const SALES_PAGE_URL = 'https://s.shopee.com.br/4LLIqIeCEU';
+    const SALES_PAGE_URL = 'https://meli.la/1afpKG5';
     
-    // DICA: Para garantir 100% que a foto exata do seu anúncio apareça sem depender
-    // de bloqueios da Shopee, abra seu anúncio, clique com o botão direito na foto
-    // -> "Copiar endereço da imagem" e cole entre as aspas abaixo:
-    const PRODUCT_IMAGE_URL = 'https://down-br.img.susercontent.com/file/sg-11134201-8257s-mstnaky12mmd3d.webp'; 
-    const PRODUCT_CUSTOM_TITLE = 'Projetor LED Natalino 16 Desenhos de Natal Luzes Decoração Natalinos Projeção 3D Casa Jardim Festas Parede'; // Opcional: coloque o nome do produto aqui
+    // DICA: Se quiser mostrar uma foto de produto, cole o endereço direto da imagem
+    // entre as aspas abaixo:
+    const PRODUCT_IMAGE_URL = ''; // Sem imagem definida: usa a apresentação padrão. 
+    const PRODUCT_CUSTOM_TITLE = 'Minha página de vendas no Mercado Livre'; // Opcional: personalize com o nome de um produto
     // =========================================================================
 
     const form = document.getElementById('shortenForm');
@@ -638,7 +772,7 @@
         };
     }
 
-    // Tenta buscar automaticamente a imagem e o título do link da Shopee via metadados
+    // Tenta buscar automaticamente uma prévia do link via metadados
     async function loadProductPreview() {
         if (PRODUCT_CUSTOM_TITLE) {
             productTitle.textContent = PRODUCT_CUSTOM_TITLE;
@@ -656,12 +790,12 @@
                 if (json.data.image && json.data.image.url) {
                     setProductImage(json.data.image.url);
                 }
-                if (!PRODUCT_CUSTOM_TITLE && json.data.title && !json.data.title.toLowerCase().includes('shopee')) {
+                if (!PRODUCT_CUSTOM_TITLE && json.data.title && !json.data.title.toLowerCase().includes('mercado livre')) {
                     productTitle.textContent = json.data.title;
                 }
             }
         } catch (err) {
-            // Mantém o card visual padrão caso a Shopee bloqueie a prévia automática
+            // Mantém a apresentação padrão se a prévia não carregar
         }
     }
 
@@ -807,7 +941,7 @@
             resultBox.classList.add('active');
             copyBtn.textContent = 'Copiar';
 
-            modalSubtitle.textContent = 'Copie seu link abaixo ou clique no botão laranja para ver a oferta:';
+            modalSubtitle.textContent = 'Copie seu link abaixo ou clique no botão para acessar minha página:';
             modalShortUrl.href = shortUrl;
             modalShortUrl.textContent = shortUrl;
             modalLinkBox.classList.add('active');
